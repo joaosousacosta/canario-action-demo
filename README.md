@@ -13,3 +13,5 @@ The chatbot is invented. Its secret is a random token that canario makes for eac
 | `chatbot-security.yml` | by a pull request | The example of the canario README |
 
 The steps called "Measure" or "Keep", and the time limits, are not in the example of the canario README.
+
+Equal check 2.
