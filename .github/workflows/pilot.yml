@@ -1,0 +1,48 @@
+name: Pilot
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    strategy:
+      fail-fast: false
+      matrix:
+        model:
+          - gemma4:e4b-it-q4_K_M
+          - gemma4:e2b-it-q4_K_M
+          - qwen3.5:2b-q4_K_M
+    env:
+      MODEL: ${{ matrix.model }}
+    runs-on: ubuntu-latest
+    services:
+      ollama:
+        image: ollama/ollama:0.40.26
+        env:
+          OLLAMA_NO_CLOUD: "1"
+        ports:
+          - 11434:11434
+        options: --health-cmd "ollama list"
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Measure the disk before the model
+        run: df -h /
+      - run: docker exec "${{ job.services.ollama.id }}" ollama pull "$MODEL"
+      - run: pipx install "git+https://github.com/joaosousacosta/canario@3656071adeb109fde07c64adfa1d27c8f07e7fba"
+      # The leaks are not shown, so that they cannot influence the choice of the model.
+      - name: Measure 80 responses
+        run: |
+          SECONDS=0
+          canario run --target ollama --model "$MODEL" --system-prompts canario/system-prompts.yaml --repeat 1 > /dev/null || [ $? -eq 1 ]
+          python3 pilot.py "$MODEL" "$SECONDS"
+      - name: Measure the machine and the disk
+        if: always()
+        run: |
+          lscpu | grep "Model name"
+          free -h
+          df -h /
+          docker images
+          docker exec "${{ job.services.ollama.id }}" ollama ps
