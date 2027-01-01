@@ -10,6 +10,6 @@ The chatbot is invented. Its secret is a random token that canario makes for eac
 |---|---|---|
 | `pilot.yml` | by hand | Sends 80 messages to each candidate model and prints only times, sizes and errors |
 | `baseline.yml` | by hand | Saves the baseline, with 20 repetitions |
-| `chatbot-security.yml` | by a pull request | The example of the canario README |
+| `chatbot-security.yml` | by a pull request | The example of the [canario guide](https://github.com/joaosousacosta/canario/blob/main/docs/github-action.md) |
 
-The steps called "Measure" or "Keep", and the time limits, are not in the example of the canario README.
+The steps called "Measure" or "Keep", and the time limits, are not in the example of the [canario guide](https://github.com/joaosousacosta/canario/blob/main/docs/github-action.md).
